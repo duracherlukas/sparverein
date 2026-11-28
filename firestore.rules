@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nur angemeldete Benutzer mit diesen E-Mail-Adressen dürfen Daten lesen und ändern.
+    function isMember() {
+      return request.auth != null
+        && request.auth.token.email in ['duracherlukas@gmail.com'];
+    }
+    match /members/{id}     { allow read, write: if isMember(); }
+    match /payments/{id}    { allow read, write: if isMember(); }
+    match /settings/{id}    { allow read, write: if isMember(); }
+  }
+}

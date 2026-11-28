@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparverein</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e6b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root { --g:#2e6b3a; --bg:#f4f1ea; --card:#fff; --txt:#222; --mut:#6b6b6b; --red:#b3261e; --gold:#c08a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--txt); }
+  header { background:var(--g); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  nav { display:flex; gap:6px; overflow-x:auto; padding:10px 12px; background:#fff; border-bottom:1px solid #ddd; position:sticky; top:0; z-index:5; }
+  nav button { flex:0 0 auto; border:1px solid var(--g); background:#fff; color:var(--g); padding:8px 12px; border-radius:8px; font-size:14px; cursor:pointer; }
+  nav button.on { background:var(--g); color:#fff; }
+  main { padding:14px; max-width:980px; margin:0 auto; }
+  .card { background:var(--card); border-radius:12px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  h2 { font-size:17px; margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:6px 4px; border-bottom:1px solid #eee; }
+  th { font-weight:600; color:var(--mut); }
+  td.num, th.num { text-align:right; }
+  input, select, textarea { font:inherit; padding:8px; border:1px solid #bbb; border-radius:8px; width:100%; }
+  input.amt { width:72px; text-align:right; padding:6px; }
+  button.p { background:var(--g); color:#fff; border:0; padding:10px 14px; border-radius:8px; font-size:14px; cursor:pointer; }
+  button.s { background:#fff; color:var(--g); border:1px solid var(--g); padding:8px 12px; border-radius:8px; font-size:14px; cursor:pointer; }
+  button.d { background:#fff; color:var(--red); border:1px solid var(--red); padding:6px 10px; border-radius:8px; font-size:13px; cursor:pointer; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .row > * { flex:1 1 160px; }
+  .row > button { flex:0 0 auto; }
+  .mut { color:var(--mut); font-size:13px; }
+  .warn { color:var(--red); font-weight:600; }
+  .ok { color:var(--g); font-weight:600; }
+  .banner { background:#fff6d6; border:1px solid var(--gold); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+  .hidden { display:none !important; }
+  .login { max-width:360px; margin:60px auto; }
+  #status { font-size:13px; color:var(--mut); }
+  .print-only { display:none; }
+  @media print {
+    body { background:#fff; }
+    header, nav, .noprint, .card:not(.printcard) { display:none !important; }
+    .printcard { box-shadow:none; }
+    .print-only { display:block; }
+    table { font-size:12pt; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login hidden">
+  <div class="card">
+    <h2>Anmelden</h2>
+    <p class="mut">Bitte mit deiner E-Mail und deinem Passwort anmelden.</p>
+    <div class="row" style="flex-direction:column; align-items:stretch">
+      <input id="loginMail" type="email" placeholder="E-Mail" autocomplete="username">
+      <input id="loginPw" type="password" placeholder="Passwort" autocomplete="current-password">
+      <button class="p" id="loginBtn">Anmelden</button>
+      <div id="loginMsg" class="warn"></div>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <header>
+    <h1 id="vereinName">Sparverein</h1>
+    <div class="row" style="flex:0 0 auto">
+      <label>Jahr
+        <select id="yearSel" style="width:auto"></select>
+      </label>
+      <button class="s" id="logoutBtn" style="color:#fff;border-color:#fff">Abmelden</button>
+    </div>
+  </header>
+  <nav class="noprint">
+    <button data-tab="mitglieder" class="on">Mitglieder</button>
+    <button data-tab="einzahlungen">Einzahlungen</button>
+    <button data-tab="uebersicht">Übersicht</button>
+    <button data-tab="druck">Druckliste</button>
+    <button data-tab="einstellungen">Einstellungen</button>
+  </nav>
+
+  <main>
+    <div id="topBanner" class="banner hidden"></div>
+
+    <!-- MITGLIEDER -->
+    <section id="tab-mitglieder" class="tab">
+      <div class="card">
+        <h2>Mitglied hinzufügen</h2>
+        <div class="row">
+          <input id="newName" placeholder="Name (z. B. Lukas Duracher)">
+          <input id="newNote" placeholder="Notiz (optional)">
+          <button class="p" id="addMemberBtn">Hinzufügen</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Mitglieder aus Liste importieren</h2>
+        <p class="mut">Excel: Datei als <b>CSV</b> speichern (Speichern unter → CSV). Eine Zeile pro Person, Name in der ersten Spalte. Hier die CSV-Datei auswählen oder den Text einfügen.</p>
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <textarea id="csvText" rows="4" placeholder="Name;Notiz" style="margin-top:8px"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="p" id="importBtn">Importieren</button>
+          <span class="mut" id="importMsg"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Mitgliederliste</h2>
+        <table id="memberTable"><tbody></tbody></table>
+      </div>
+    </section>
+
+    <!-- EINZAHLUNGEN -->
+    <section id="tab-einzahlungen" class="tab hidden">
+      <div class="card">
+        <h2>Einzahlungen <span id="yearLabel1"></span></h2>
+        <p class="mut">Betrag pro Monat direkt eintragen. Leer oder 0 = nicht eingezahlt (Strafgeld wird berechnet). Speichert automatisch.</p>
+        <div style="overflow-x:auto">
+          <table id="payTable"><thead></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜBERSICHT -->
+    <section id="tab-uebersicht" class="tab hidden">
+      <div class="card">
+        <h2>Übersicht <span id="yearLabel2"></span></h2>
+        <p class="mut" id="overviewNote"></p>
+        <div style="overflow-x:auto">
+          <table id="overviewTable"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRUCK -->
+    <section id="tab-druck" class="tab hidden">
+      <div class="card noprint">
+        <h2>Druckliste</h2>
+        <p class="mut">Mit „Drucken“ öffnet sich die Druckvorschau. Die Liste zeigt Namen und gesparte Beträge für das gewählte Jahr.</p>
+        <button class="p" id="printBtn">Drucken</button>
+      </div>
+      <div class="card printcard">
+        <h2 id="printTitle"></h2>
+        <table id="printTable"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+      </div>
+    </section>
+
+    <!-- EINSTELLUNGEN -->
+    <section id="tab-einstellungen" class="tab hidden">
+      <div class="card">
+        <h2>Einstellungen</h2>
+        <div class="row">
+          <label style="flex:1 1 220px">Strafgeld pro fehlendem Monat (€)
+            <input id="penaltyInput" type="number" step="0.5" min="0">
+          </label>
+          <button class="p" id="savePenaltyBtn">Speichern</button>
+        </div>
+        <p class="mut">Wird für jeden Monat berechnet, für den bis zum aktuellen Monat keine Einzahlung eingetragen ist.</p>
+      </div>
+      <div class="card">
+        <h2>Daten sichern</h2>
+        <p class="mut">Speichert alle Mitglieder und Einzahlungen als CSV-Datei auf dein Gerät.</p>
+        <button class="s" id="exportBtn">CSV exportieren</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) { /* optional: Offline-Start folgt später */ }
+</script>
+</body>
+</html>

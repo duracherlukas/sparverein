@@ -1,0 +1,9 @@
+{
+  "name": "Sparverein",
+  "short_name": "Sparverein",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#2e6b3a",
+  "lang": "de-AT"
+}
