@@ -2,39 +2,44 @@
 <html lang="de-AT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sparverein</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2e6b3a">
+<meta name="theme-color" content="#1f4d2b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-  :root { --g:#2e6b3a; --bg:#f4f1ea; --card:#fff; --txt:#222; --mut:#6b6b6b; --red:#b3261e; --gold:#c08a00; }
+  :root { --g:#1f4d2b; --g2:#2f6b3d; --holz:#7a5230; --bg:#f3efe6; --card:#fffdf8; --txt:#2a2a22; --mut:#6e6a5e; --red:#a3271d; --gold:#b98a1b; --edel:#e9e4d4; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--txt); }
-  header { background:var(--g); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  header h1 { font-size:18px; margin:0; }
-  nav { display:flex; gap:6px; overflow-x:auto; padding:10px 12px; background:#fff; border-bottom:1px solid #ddd; position:sticky; top:0; z-index:5; }
-  nav button { flex:0 0 auto; border:1px solid var(--g); background:#fff; color:var(--g); padding:8px 12px; border-radius:8px; font-size:14px; cursor:pointer; }
-  nav button.on { background:var(--g); color:#fff; }
+  body { margin:0; font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background:var(--bg); color:var(--txt); }
+  header { position:relative; color:#fff; padding:calc(16px + env(safe-area-inset-top)) 16px 52px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:linear-gradient(180deg,#14361d 0%,var(--g) 60%,var(--g2) 100%); overflow:hidden; }
+  header::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:44px; background:var(--bg); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 60 L0 38 L120 14 L230 34 L360 4 L500 30 L640 10 L780 36 L930 6 L1070 32 L1200 12 L1330 30 L1440 16 L1440 60 Z'/></svg>") center/100% 100% no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 60 L0 38 L120 14 L230 34 L360 4 L500 30 L640 10 L780 36 L930 6 L1070 32 L1200 12 L1330 30 L1440 16 L1440 60 Z'/></svg>") center/100% 100% no-repeat; }
+  header > * { position:relative; z-index:1; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; letter-spacing:.3px; text-shadow:0 1px 2px rgba(0,0,0,.3); }
+  .edel { display:inline-block; width:22px; height:22px; vertical-align:middle; }
+  header h1 { font-size:19px; margin:0; }
+  nav { display:flex; gap:6px; overflow-x:auto; padding:10px 12px; background:var(--card); border-bottom:3px solid var(--holz); position:sticky; top:0; z-index:5; }
+  nav button { flex:0 0 auto; border:1px solid var(--g); background:var(--card); color:var(--g); padding:8px 12px; border-radius:6px; font-size:14px; cursor:pointer; }
+  nav button.on { background:var(--g); color:var(--edel); }
   main { padding:14px; max-width:980px; margin:0 auto; }
-  .card { background:var(--card); border-radius:12px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  h2 { font-size:17px; margin:0 0 10px; }
+  .card { background:var(--card); border-radius:10px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(60,40,20,.12); border-top:4px solid var(--holz); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size:18px; margin:0 0 10px; color:var(--g); }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th, td { text-align:left; padding:6px 4px; border-bottom:1px solid #eee; }
-  th { font-weight:600; color:var(--mut); }
+  th { font-weight:600; color:var(--holz); }
   td.num, th.num { text-align:right; }
-  input, select, textarea { font:inherit; padding:8px; border:1px solid #bbb; border-radius:8px; width:100%; }
+  input, select, textarea { font:inherit; padding:8px; border:1px solid #b9b19e; border-radius:6px; width:100%; background:#fff; }
   input.amt { width:72px; text-align:right; padding:6px; }
-  button.p { background:var(--g); color:#fff; border:0; padding:10px 14px; border-radius:8px; font-size:14px; cursor:pointer; }
-  button.s { background:#fff; color:var(--g); border:1px solid var(--g); padding:8px 12px; border-radius:8px; font-size:14px; cursor:pointer; }
-  button.d { background:#fff; color:var(--red); border:1px solid var(--red); padding:6px 10px; border-radius:8px; font-size:13px; cursor:pointer; }
+  button.p { background:linear-gradient(180deg,var(--g2),var(--g)); color:#fff; border:0; padding:10px 14px; border-radius:6px; font-size:14px; cursor:pointer; box-shadow:0 2px 0 #0f2a16; }
+  button.s { background:var(--card); color:var(--g); border:1px solid var(--g); padding:8px 12px; border-radius:6px; font-size:14px; cursor:pointer; }
+  button.d { background:var(--card); color:var(--red); border:1px solid var(--red); padding:6px 10px; border-radius:6px; font-size:13px; cursor:pointer; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .row > * { flex:1 1 160px; }
   .row > button { flex:0 0 auto; }
   .mut { color:var(--mut); font-size:13px; }
   .warn { color:var(--red); font-weight:600; }
   .ok { color:var(--g); font-weight:600; }
-  .banner { background:#fff6d6; border:1px solid var(--gold); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+  .login h1 { font-family: Georgia, serif; color:var(--g); text-align:center; }
+  .banner { background:#f6eccb; border:1px solid var(--gold); border-left:6px solid var(--gold); border-radius:10px; padding:12px 14px; margin-bottom:14px; }
   .hidden { display:none !important; }
   .login { max-width:360px; margin:60px auto; }
   #status { font-size:13px; color:var(--mut); }
@@ -65,12 +70,12 @@
 
 <div id="appView" class="hidden">
   <header>
-    <h1 id="vereinName">Sparverein</h1>
+    <h1 id="vereinName">🏔️ Sparverein</h1>
     <div class="row" style="flex:0 0 auto">
-      <label>Jahr
-        <select id="yearSel" style="width:auto"></select>
+      <label style="color:#fff">Jahr
+        <select id="yearSel" style="width:auto;background:#fff;color:var(--g)"></select>
       </label>
-      <button class="s" id="logoutBtn" style="color:#fff;border-color:#fff">Abmelden</button>
+      <button class="s" id="logoutBtn" style="background:transparent;color:#fff;border-color:#fff">Abmelden</button>
     </div>
   </header>
   <nav class="noprint">
