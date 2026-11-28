@@ -100,12 +100,37 @@ ySel.value = year;
 ySel.addEventListener('change', () => { year = Number(ySel.value); render(); });
 
 let tab = 'mitglieder';
-document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => {
-  tab = b.dataset.tab;
-  document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('hidden', s.id !== 'tab-' + tab));
+function setTab(name) {
+  tab = name;
+  document.querySelectorAll('.tabbtn').forEach((x) => x.classList.toggle('on', x.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('hidden', s.id !== 'tab-' + name));
   render();
-}));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+// ---------- Einzahlung-Dialog (Plus-Knopf) ----------
+function openPayDialog() {
+  const sel = $('#dlgMember');
+  sel.innerHTML = sortedMembers().map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('');
+  $('#dlgMonth').innerHTML = MONATE.map((m, i) => `<option value="${i + 1}">${m} ${year}</option>`).join('');
+  $('#dlgMonth').value = monthsCounted(year) || 1;
+  $('#dlgAmount').value = '';
+  if (!members.length) { alert('Bitte zuerst Mitglieder anlegen.'); return; }
+  $('#payDialog').classList.remove('hidden');
+  $('#dlgAmount').focus();
+}
+$('#plusBtn').addEventListener('click', openPayDialog);
+$('#dlgCancel').addEventListener('click', () => $('#payDialog').classList.add('hidden'));
+$('#dlgSave').addEventListener('click', async () => {
+  const memberId = $('#dlgMember').value;
+  const mo = Number($('#dlgMonth').value);
+  const amount = Number(String($('#dlgAmount').value).replace(',', '.')) || 0;
+  const id = `${memberId}_${year}_${mo}`;
+  if (amount > 0) await db.collection('payments').doc(id).set({ memberId, year, month: mo, amount });
+  else await db.collection('payments').doc(id).delete();
+  $('#payDialog').classList.add('hidden');
+});
 
 // ---------- Mitglieder ----------
 async function addMember(name, note) {

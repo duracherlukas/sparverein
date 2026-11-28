@@ -44,6 +44,27 @@
   .login { max-width:360px; margin:60px auto; }
   #status { font-size:13px; color:var(--mut); }
   .print-only { display:none; }
+
+  body { padding-bottom: 96px; }
+  .raute { height:12px; background:
+    repeating-linear-gradient(45deg, var(--holz) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, var(--holz) 0 6px, var(--edel) 6px 12px);
+    border-bottom:2px solid var(--g); }
+  .bottomnav { position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:space-around; align-items:flex-end;
+    background:var(--card); border-top:3px solid var(--holz); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -2px 8px rgba(60,40,20,.15); }
+  .bottomnav .tabbtn { flex:1 1 0; background:none; border:0; color:var(--mut); font-size:11px; padding:6px 0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .bottomnav .tabbtn.on { color:var(--g); font-weight:700; }
+  .bottomnav .ic { font-size:20px; line-height:1; }
+  .bottomnav .plusbtn { flex:0 0 auto; width:60px; height:60px; margin:-30px 6px 0; border-radius:50%; border:4px solid var(--card);
+    background:linear-gradient(180deg,var(--g2),var(--g)); color:#fff; font-size:34px; line-height:50px; cursor:pointer; box-shadow:0 3px 0 #0f2a16, 0 4px 10px rgba(0,0,0,.25); }
+  .dlg { position:fixed; inset:0; background:rgba(20,30,20,.55); z-index:30; display:flex; align-items:flex-end; justify-content:center; }
+  .dlgcard { background:var(--card); width:100%; max-width:520px; border-radius:16px 16px 0 0; padding:18px; border-top:6px solid var(--holz);
+    display:flex; flex-direction:column; gap:10px; }
+  .dlgcard h2 { margin:0 0 4px; }
+  .alpen { background: linear-gradient(180deg,#ffffff,var(--edel)); }
+  .edelweiss { font-size:14px; color:var(--holz); }
+  @media (min-width: 700px) { .bottomnav { max-width:520px; left:50%; right:auto; transform:translateX(-50%); border-radius:16px 16px 0 0; } }
+  @media print { .bottomnav, .dlg, .raute { display:none !important; } body { padding-bottom:0; } }
   @media print {
     body { background:#fff; }
     header, nav, .noprint, .card:not(.printcard) { display:none !important; }
@@ -75,17 +96,32 @@
       <label style="color:#fff">Jahr
         <select id="yearSel" style="width:auto;background:#fff;color:var(--g)"></select>
       </label>
+      <button class="s" id="settingsBtn" data-tab="einstellungen" style="background:transparent;color:#fff;border-color:#fff">⚙️ Einstellungen</button>
       <button class="s" id="logoutBtn" style="background:transparent;color:#fff;border-color:#fff">Abmelden</button>
     </div>
   </header>
-  <nav class="noprint">
-    <button data-tab="mitglieder" class="on">Mitglieder</button>
-    <button data-tab="einzahlungen">Einzahlungen</button>
-    <button data-tab="uebersicht">Übersicht</button>
-    <button data-tab="druck">Druckliste</button>
-    <button data-tab="einstellungen">Einstellungen</button>
+  <nav class="bottomnav noprint">
+    <button class="tabbtn on" data-tab="mitglieder"><span class="ic">👥</span><span>Mitglieder</span></button>
+    <button class="tabbtn" data-tab="einzahlungen"><span class="ic">💶</span><span>Einzahlungen</span></button>
+    <button class="plusbtn" id="plusBtn" aria-label="Einzahlung eintragen">+</button>
+    <button class="tabbtn" data-tab="uebersicht"><span class="ic">📊</span><span>Übersicht</span></button>
+    <button class="tabbtn" data-tab="druck"><span class="ic">🖨️</span><span>Druckliste</span></button>
   </nav>
 
+  <div id="payDialog" class="dlg hidden">
+    <div class="dlgcard">
+      <h2>Einzahlung eintragen</h2>
+      <select id="dlgMember"></select>
+      <select id="dlgMonth"></select>
+      <input id="dlgAmount" type="number" step="0.5" min="0" inputmode="decimal" placeholder="Betrag in €">
+      <div class="row" style="margin-top:6px">
+        <button class="s" id="dlgCancel">Abbrechen</button>
+        <button class="p" id="dlgSave">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="raute"></div>
   <main>
     <div id="topBanner" class="banner hidden"></div>
 
