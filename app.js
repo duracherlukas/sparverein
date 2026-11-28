@@ -117,11 +117,11 @@ function openPayDialog() {
   $('#dlgMonth').value = monthsCounted(year) || 1;
   $('#dlgAmount').value = '';
   if (!members.length) { alert('Bitte zuerst Mitglieder anlegen.'); return; }
-  $('#payDialog').classList.remove('hidden');
+  $('#payDialog').style.display = 'flex';
   $('#dlgAmount').focus();
 }
 $('#plusBtn').addEventListener('click', openPayDialog);
-$('#dlgCancel').addEventListener('click', () => $('#payDialog').classList.add('hidden'));
+$('#dlgCancel').addEventListener('click', () => { $('#payDialog').style.display = 'none'; });
 $('#dlgSave').addEventListener('click', async () => {
   const memberId = $('#dlgMember').value;
   const mo = Number($('#dlgMonth').value);
@@ -129,7 +129,7 @@ $('#dlgSave').addEventListener('click', async () => {
   const id = `${memberId}_${year}_${mo}`;
   if (amount > 0) await db.collection('payments').doc(id).set({ memberId, year, month: mo, amount });
   else await db.collection('payments').doc(id).delete();
-  $('#payDialog').classList.add('hidden');
+  $('#payDialog').style.display = 'none';
 });
 
 // ---------- Mitglieder ----------

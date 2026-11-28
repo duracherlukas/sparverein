@@ -57,7 +57,7 @@
   .bottomnav .ic { font-size:20px; line-height:1; }
   .bottomnav .plusbtn { flex:0 0 auto; width:60px; height:60px; margin:-30px 6px 0; border-radius:50%; border:4px solid var(--card);
     background:linear-gradient(180deg,var(--g2),var(--g)); color:#fff; font-size:34px; line-height:50px; cursor:pointer; box-shadow:0 3px 0 #0f2a16, 0 4px 10px rgba(0,0,0,.25); }
-  .dlg { position:fixed; inset:0; background:rgba(20,30,20,.55); z-index:30; display:flex; align-items:flex-end; justify-content:center; }
+  .dlg { position:fixed; inset:0; background:rgba(20,30,20,.55); z-index:30; align-items:flex-end; justify-content:center; }
   .dlgcard { background:var(--card); width:100%; max-width:520px; border-radius:16px 16px 0 0; padding:18px; border-top:6px solid var(--holz);
     display:flex; flex-direction:column; gap:10px; }
   .dlgcard h2 { margin:0 0 4px; }
@@ -108,7 +108,7 @@
     <button class="tabbtn" data-tab="druck"><span class="ic">🖨️</span><span>Druckliste</span></button>
   </nav>
 
-  <div id="payDialog" class="dlg hidden">
+  <div id="payDialog" class="dlg" style="display:none">
     <div class="dlgcard">
       <h2>Einzahlung eintragen</h2>
       <select id="dlgMember"></select>
